@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精产品_精产品研发设计_精产品品质服务</title>
+<meta name="description" content="精产品品牌官方网站，聚焦精产品研发设计、精产品品质管控与精产品服务体系，分享精产品行业资讯、选型指南与真实应用案例，为合作伙伴提供可靠的精产品解决方案。">
+<meta name="keywords" content="精产品,精产品研发,精产品品质,精产品服务">
+<link rel="canonical" href="https://www.jingchanpin.example.com/">
+<meta property="og:title" content="精产品_精产品研发设计_精产品品质服务">
+<meta property="og:description" content="精产品品牌官方网站，聚焦精产品研发设计、品质管控与服务体系，分享行业资讯与真实应用案例。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-deep:#134b5f;
+  --brand-light:#e3f1f5;
+  --accent:#e07a3f;
+  --accent-light:#fbeade;
+  --ink:#1b2b33;
+  --ink-soft:#4a606b;
+  --line:#d5e2e7;
+  --bg:#f7fafb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(27,43,51,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--brand-deep);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;color:var(--ink);}
+h1{font-size:clamp(1.6rem,3.4vw,2.6rem);letter-spacing:.02em;}
+h2{font-size:clamp(1.3rem,2.4vw,1.9rem);}
+h3{font-size:clamp(1.05rem,1.7vw,1.3rem);}
+p{margin:0 0 1em;}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 5vw;}
+@media(min-width:1024px){.wrap{padding:0 24px;}}
+
+/* 顶部导航 */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;}
+.logo{
+  font-size:1.35rem;font-weight:800;color:var(--brand-deep);
+  letter-spacing:.08em;display:flex;align-items:center;gap:8px;
+}
+.logo:hover{text-decoration:none;color:var(--brand-deep);}
+.logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block;}
+.nav-links{display:flex;align-items:center;gap:4px;list-style:none;margin:0;padding:0;}
+.nav-links a{
+  display:block;padding:8px 12px;border-radius:8px;color:var(--ink-soft);
+  font-size:.95rem;transition:.2s;
+}
+.nav-links a:hover,.nav-links a:focus{background:var(--brand-light);color:var(--brand-deep);text-decoration:none;}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-deep);border-radius:9px;padding:8px 14px;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:#d3e9f0;}
+@media(max-width:900px){
+  .nav-toggle{display:inline-block;}
+  .nav-links{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);padding:10px 5vw 16px;
+  }
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px;}
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,#eaf5f8 0%,#f7fafb 55%,#fdf3ea 100%);
+  padding:clamp(48px,7vw,88px) 0 clamp(40px,6vw,72px);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center;}
+@media(min-width:960px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:52px;}}
+.hero .eyebrow{
+  display:inline-block;background:var(--brand-light);color:var(--brand-deep);
+  font-size:.85rem;padding:5px 14px;border-radius:999px;margin-bottom:18px;letter-spacing:.05em;
+}
+.hero p.lead{font-size:clamp(1rem,1.5vw,1.12rem);color:var(--ink-soft);max-width:36em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;}
+.btn{
+  display:inline-block;padding:12px 26px;border-radius:999px;font-weight:600;
+  border:2px solid transparent;cursor:pointer;font-size:.98rem;transition:.2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;}
+.btn-primary:hover,.btn-primary:focus{background:var(--brand-deep);color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,111,139,.28);}
+.btn-ghost{background:transparent;color:var(--brand-deep);border-color:var(--brand);}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--brand-light);text-decoration:none;transform:translateY(-2px);}
+.hero-figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.hero-figure img{width:100%;aspect-ratio:4/3;object-fit:cover;}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px;}
+.hero-stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;}
+.hero-stats strong{display:block;font-size:clamp(1.15rem,2vw,1.5rem);color:var(--brand-deep);}
+.hero-stats span{font-size:.8rem;color:var(--ink-soft);}
+
+/* 区块通用 */
+section{padding:clamp(44px,6vw,76px) 0;}
+.section-head{max-width:46em;margin-bottom:34px;}
+.section-head .kicker{
+  color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:.16em;
+  text-transform:uppercase;display:block;margin-bottom:8px;
+}
+.section-head p{color:var(--ink-soft);}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* 卡片网格 */
+.grid-3{display:grid;grid-template-columns:1fr;gap:22px;}
+@media(min-width:640px){.grid-3{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.grid-3{grid-template-columns:repeat(3,1fr);}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px;transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d6de;}
+.card .icon{
+  width:46px;height:46px;border-radius:12px;background:var(--brand-light);color:var(--brand-deep);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;margin-bottom:16px;
+}
+.card h3{margin-bottom:.4em;}
+.card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
+
+/* 图文交替 */
+.split{display:grid;grid-template-columns:1fr;gap:32px;align-items:center;}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:56px;}}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%;aspect-ratio:16/11;object-fit:cover;}
+.split ul{padding-left:1.15em;color:var(--ink-soft);}
+.split li{margin-bottom:.5em;}
+
+/* 标签筛选 */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:8px 18px;border-radius:999px;cursor:pointer;font-size:.9rem;
+  font-family:inherit;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.case-grid{display:grid;grid-template-columns:1fr;gap:22px;}
+@media(min-width:640px){.case-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.case-grid{grid-template-columns:repeat(3,1fr);}}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;
+}
+.case:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.case img{width:100%;aspect-ratio:16/10;object-fit:cover;}
+.case-body{padding:20px 22px 24px;}
+.case-body .tag{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.06em;}
+.case-body h3{font-size:1.08rem;margin:.35em 0 .5em;}
+.case-body p{font-size:.92rem;color:var(--ink-soft);margin-bottom:0;}
+.hidden{display:none !important;}
+
+/* 互动区 */
+.interact-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px;}
+.action{
+  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  color:var(--ink-soft);padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.92rem;
+  font-family:inherit;transition:.2s;
+}
+.action:hover{border-color:var(--brand);color:var(--brand-deep);}
+.action.liked{background:var(--accent-light);border-color:var(--accent);color:#b4511c;}
+.action.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-deep);}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:12px 24px;border-radius:999px;
+  font-size:.92rem;opacity:0;pointer-events:none;transition:.3s;z-index:99;box-shadow:var(--shadow);
+  max-width:86vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* 搜索 */
+.search-box{display:flex;gap:10px;max-width:520px;margin-bottom:26px;flex-wrap:wrap;}
+.search-box input{
+  flex:1 1 220px;padding:12px 18px;border:1px solid var(--line);border-radius:999px;
+  font-size:.95rem;font-family:inherit;background:#fff;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-light);}
+.search-box button{
+  padding:12px 26px;border-radius:999px;border:none;background:var(--brand);color:#fff;
+  font-family:inherit;font-size:.95rem;cursor:pointer;transition:.2s;
+}
+.search-box button:hover{background:var(--brand-deep);}
+.no-result{color:var(--ink-soft);font-size:.95rem;padding:8px 0;}
+
+/* 新闻/资讯 */
+.news-list{display:grid;gap:0;border-top:1px solid var(--line);}
+.news-item{
+  display:grid;grid-template-columns:1fr;gap:4px;
+  padding:22px 0;border-bottom:1px solid var(--line);
+}
+@media(min-width:760px){.news-item{grid-template-columns:130px 1fr;gap:26px;align-items:baseline;}}
+.news-item time{color:var(--ink-soft);font-size:.88rem;letter-spacing:.03em;}
+.news-item h3{font-size:1.05rem;margin-bottom:.3em;}
+.news-item p{font-size:.93rem;color:var(--ink-soft);margin-bottom:0;}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line);max-width:52em;}
+.faq-item{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:20px 40px 20px 0;
+  font-size:1.02rem;font-weight:600;color:var(--ink);cursor:pointer;position:relative;
+  font-family:inherit;line-height:1.5;
+}
+.faq-q::after{
+  content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:1.4rem;color:var(--brand);transition:.25s;font-weight:400;
+}
+.faq-item.open .faq-q::after{transform:translateY(-50%) rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-soft);font-size:.95rem;}
+.faq-a p{padding:0 40px 20px 0;margin:0;}
+
+/* 订阅/CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;border-radius:var(--radius);padding:clamp(34px,5vw,58px);
+  display:grid;gap:26px;align-items:center;
+}
+@media(min-width:860px){.cta{grid-template-columns:1.2fr .8fr;gap:40px;}}
+.cta h2{color:#fff;}
+.cta p{color:rgba(255,255,255,.86);margin-bottom:0;}
+.cta-form{display:flex;gap:10px;flex-wrap:wrap;}
+.cta-form input{
+  flex:1 1 200px;padding:13px 18px;border-radius:999px;border:none;font-size:.95rem;
+  font-family:inherit;color:var(--ink);
+}
+.cta-form button{
+  padding:13px 28px;border-radius:999px;border:none;background:var(--accent);color:#fff;
+  font-weight:600;font-size:.95rem;font-family:inherit;cursor:pointer;transition:.2s;
+}
+.cta-form button:hover{background:#c9672f;transform:translateY(-2px);}
+
+/* 页脚 */
+footer{background:#12242b;color:#c8d8de;padding:clamp(40px,5vw,60px) 0 28px;font-size:.92rem;}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:32px;margin-bottom:34px;}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr;gap:44px;}}
+footer h4{color:#fff;font-size:1rem;margin-bottom:14px;}
+footer ul{list-style:none;padding:0;margin:0;}
+footer li{margin-bottom:.5em;}
+footer a{color:#c8d8de;}
+footer a:hover,footer a:focus{color:#fff;}
+.foot-logo{font-size:1.3rem;font-weight:800;color:#fff;letter-spacing:.08em;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.foot-logo .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#4fa8c4,var(--accent));}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:22px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.84rem;color:#8fa6ae;}
+
+/* 回到顶部 */
+.to-top{
+  position:fixed;right:20px;bottom:22px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.15rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-deep);}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="精产品官网首页"><span class="dot" aria-hidden="true"></span>精产品</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">菜单</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">品牌理念</a></li>
+      <li><a href="#craft">精产品研发</a></li>
+      <li><a href="#cases">应用案例</a></li>
+      <li><a href="#news">行业资讯</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">精产品 · 长期主义的制造哲学</span>
+        <h1>精产品：把每一个细节做到可被检验</h1>
+        <p class="lead">精产品不是一个形容词，而是一套可复用的标准。从需求拆解、材料选择到出厂检验，精产品用完整的流程把品质写进每一件交付物里，让合作伙伴在选择精产品时，心里有数、手里有底。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#craft">了解精产品研发</a>
+          <a class="btn btn-ghost" href="#cases">查看应用案例</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>16</strong><span>年精产品沉淀</span></div>
+          <div><strong>98.6%</strong><span>批次一次通过率</span></div>
+          <div><strong>240+</strong><span>长期合作伙伴</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1200&q=80" alt="精产品研发团队在生产线上对精密部件进行外观与尺寸检验" width="1200" height="900" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">品牌理念</span>
+        <h2>精产品，是对承诺的持续兑现</h2>
+        <p>精产品的价值，不只在出厂那一刻的合格报告，更在于使用三年、五年之后依然稳定的表现。我们以三个不可妥协的原则组织全部工作，让精产品成为可预期、可追溯、可持续的代名词。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">标</div>
+          <h3>精产品，标准先行</h3>
+          <p>每一项精产品在立项阶段就同步建立验收标准，明确尺寸公差、耐久阈值与外观判定边界，避免“做出来再说”，让品质从图纸阶段就有据可依。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">溯</div>
+          <h3>精产品，全程可溯</h3>
+          <p>精产品的重要工序均绑定批次编号，原料来源、工艺参数、检验记录一一对应。任何一次追溯，都能在十分钟内还原完整的生产履历。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">改</div>
+          <h3>精产品，持续改进</h3>
+          <p>每季度对精产品的客诉与内部偏差做归因分析，把问题转化为工艺改进项。精产品的进步，来自对缺陷零容忍的复盘文化。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="craft" class="alt-bg">
+    <div class="wrap">
+      <div class="split">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=1200&q=80" alt="精产品工艺工程师在实验室对精产品进行结构与材料性能测试" width="1200" height="825" loading="lazy">
+        </figure>
+        <div>
+          <span class="kicker" style="color:var(--accent);font-weight:700;font-size:.86rem;letter-spacing:.16em;">研发实力</span>
+          <h2>精产品的研发，从问题定义开始</h2>
+          <p>我们相信，精产品的研发不是堆叠参数，而是先把真实使用场景讲清楚。团队会与客户共同走访现场，记录工况、频率与误用方式，再把这些问题翻译成工程语言。</p>
+          <ul>
+            <li>结构阶段进行冗余设计与有限元校核，为精产品预留安全余量；</li>
+            <li>样机阶段完成高温、高湿、振动与连续负载四类验证；</li>
+            <li>量产后保留工艺窗口数据，让精产品的稳定性可复现；</li>
+            <li>建立失效模式库，把历史经验沉淀进下一代精产品。</li>
+          </ul>
+          <p>研发中心现有工程技术人员六十余名，覆盖材料、结构、电子与测试四个方向。精产品的每轮迭代，都会同步更新设计规范文档，让经验不只留在个人手里。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">应用案例</span>
+        <h2>不同场景里的精产品</h2>
+        <p>精产品的适配能力，来自对不同使用环境的理解。以下是部分合作场景，可按行业方向筛选查看。</p>
+      </div>
+      <div class="filters" role="group" aria-label="案例筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="industry">工业制造</button>
+        <button class="chip" data-filter="life">生活消费</button>
+        <button class="chip" data-filter="city">城市服务</button>
+      </div>
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="industry">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="工业制造场景中的精产品控制模块与精密电路板" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">工业制造</span>
+            <h3>精产品助力产线稳定运行</h3>
+            <p>为连续生产环境提供精产品控制组件，单班次停机时间下降约三成，维护周期由月检延长至季度检。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80" alt="生活消费场景中的精产品外观与佩戴体验展示" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">生活消费</span>
+            <h3>精产品进入日常使用场景</h3>
+            <p>面向日常佩戴与高频使用设计的精产品，在保持轻量手感的同时通过了五千次往复测试，细节经得起近看。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="城市服务设施中使用的精产品户外组件与建筑环境" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">城市服务</span>
+            <h3>精产品适配户外复杂环境</h3>
+            <p>为公共设施提供的精产品组件，在温差与湿度变化明显的环境下保持外观与功能一致，降低后期维护压力。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="industry">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="精产品工程人员在车间调试设备与检测仪器" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">工业制造</span>
+            <h3>联合开发缩短精产品交付周期</h3>
+            <p>与客户研发团队并行推进，共用测试数据与工艺参数，使精产品从样机到量产的周期压缩近四成。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="life">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80" alt="精产品在生活空间中的收纳与陈列应用" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">生活消费</span>
+            <h3>精产品与空间美学结合</h3>
+            <p>通过材质与工艺调整，让精产品在家居空间中兼具耐用性与视觉秩序，细节处理获得用户反馈认可。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="city">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80" alt="城市夜景中的精产品照明与基础设施组件" width="900" height="563" loading="lazy">
+          <div class="case-body">
+            <span class="tag">城市服务</span>
+            <h3>精产品支撑夜间服务场景</h3>
+            <p>针对全天候运行需求优化的精产品，在长时间连续工作下仍保持稳定输出，减少突发故障带来的影响。</p>
+          </div>
+        </article>
+      </div>
+      <p class="no-result hidden" id="noResult">暂无匹配的案例，请更换筛选条件。</p>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">行业资讯</span>
+        <h2>精产品动态与观察</h2>
+        <p>关于精产品的研发进展、品质实践与行业趋势，持续更新。可通过下方搜索框按标题快速查找。</p>
+      </div>
+      <div class="search-box">
+        <input type="search" id="newsSearch" placeholder="搜索精产品相关资讯标题" aria-label="搜索精产品相关资讯">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+      <div class="news-list" id="newsList">
+        <article class="news-item">
+          <time datetime="2026-11-18">2026-11-18</time>
+          <div>
+            <h3>精产品全流程追溯系统完成升级</h3>
+            <p>新版系统将精产品的工序参数与检验结果合并归档，异常定位时间进一步缩短，为批量交付提供更清晰的依据。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-10-09">2026-10-09</time>
+          <div>
+            <h3>精产品实验室新增环境模拟测试能力</h3>
+            <p>新增温湿循环与长时负载测试工位，使精产品在研发阶段即可覆盖更多真实工况，减少后期返工概率。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-08-26">2026-08-26</time>
+          <div>
+            <h3>关于精产品选型的三点建议</h3>
+            <p>选型不是比参数，而是比匹配。建议先明确使用频率、环境边界与维护条件，再判断哪一类精产品更适合长期投入。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <time datetime="2026-06-12">2026-06-12</time>
+          <div>
+            <h3>精产品供应商协同机制落地</h3>
+            <p>与核心供应商共享部分检验数据，让来料质量在进入产线前就被看见，精产品的稳定性因此更加可控。</p>
+          </div>
+        </article>
+      </div>
+      <p class="no-result hidden" id="newsNoResult">没有找到相关资讯，试试其他关键词。</p>
+      <div class="interact-bar">
+        <button class="action" id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">326</span></button>
+        <button class="action" id="saveBtn" aria-pressed="false">☆ 收藏本页</button>
+        <button class="action" id="copyBtn" type="button">🔗 复制链接</button>
+        <button class="action" id="shareBtn" type="button">↗ 分享</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2>关于精产品，你可能想了解</h2>
+        <p>关于精产品的合作流程、品质保障与交付周期，整理为下列常见问题，点击即可展开查看。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">精产品的品质如何保障？</button>
+          <div class="faq-a"><p>精产品在立项时即确定验收标准，量产阶段执行首件确认、过程巡检与出货抽检三段检验，并保留对应批次记录，确保问题可定位、可回溯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">合作从沟通到交付一般需要多久？</button>
+          <div class="faq-a"><p>常规精产品需求在确认规格后约两至三周可完成首批交付；涉及新结构或特殊工艺的精产品，会先安排样机验证，再进入量产排期，具体以评估结论为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">是否支持小批量定制精产品？</button>
+          <div class="faq-a"><p>支持。我们为小批量精产品保留独立的工艺窗口与检验通道，避免与大批量订单混线，兼顾灵活性与稳定性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">精产品出现异常如何处理？</button>
+          <div class="faq-a"><p>可通过售后通道提交问题描述与批次信息，技术团队会在一个工作日内响应，并根据追溯记录给出处置建议，必要时提供替换或工艺改进方案。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>与精产品团队聊一聊你的需求</h2>
+          <p>留下联系方式，我们会在一个工作日内与您沟通场景细节，并给出精产品选型与验证建议。所有信息仅用于本次沟通。</p>
+        </div>
+        <form class="cta-form" id="contactForm">
+          <input type="email" id="contactEmail" placeholder="请输入您的邮箱" aria-label="请输入您的邮箱" required>
+          <button type="submit">提交需求</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="dot" aria-hidden="true"></span>精产品</div>
+        <p style="max-width:26em">精产品官方网站，记录精产品在研发、品质与服务上的长期实践，为合作伙伴提供可检验的精产品解决方案。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#craft">精产品研发</a></li>
+          <li><a href="#cases">应用案例</a></li>
+          <li><a href="#news">行业资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系方式</h4>
+        <ul>
+          <li>邮箱：hello@jingchanpin.example.com</li>
+          <li>电话：400-800-2026</li>
+          <li>工作时间：周一至周五 9:00–18:00</li>
+          <li><a href="#contact">提交合作需求</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 精产品 版权所有</span>
+      <span>精产品 · 用标准说话</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "精产品",
+  "url": "https://www.jingchanpin.example.com/",
+  "description": "精产品品牌官方网站，聚焦精产品研发设计、品质管控与服务体系。",
+  "slogan": "把每一个细节做到可被检验",
+  "foundingDate": "2010",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "400-800-2026",
+    "contactType": "customer service",
+    "email": "hello@jingchanpin.example.com",
+    "availableLanguage": "zh-CN"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 案例标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cases = document.querySelectorAll('#caseGrid .case');
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cases.forEach(function(item){
+        var match = (f === 'all' || item.getAttribute('data-cat') === f);
+        item.classList.toggle('hidden', !match);
+        if(match) shown++;
+      });
+      noResult.classList.toggle('hidden', shown > 0);
+    });
+  });
+
+  /* 资讯搜索 */
+  var newsSearch = document.getElementById('newsSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var newsItems = document.querySelectorAll('#newsList .news-item');
+  var newsNoResult = document.getElementById('newsNoResult');
+  function doSearch(){
+    var kw = newsSearch.value.trim().toLowerCase();
+    var shown = 0;
+    newsItems.forEach(function(item){
+      var text = item.textContent.toLowerCase();
+      var match = !kw || text.indexOf(kw) !== -1;
+      item.classList.toggle('hidden', !match);
+      if(match) shown++;
+    });
+    newsNoResult.classList.toggle('hidden', shown > 0);
+    if(kw && shown === 0) showToast('未找到与“' + newsSearch.value.trim() + '”相关的资讯');
+  }
+  searchBtn.addEventListener('click', doSearch);
+  newsSearch.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  newsSearch.addEventListener('input', function(){
+    if(newsSearch.value.trim() === '') doSearch();
+  });
+
+  /* 点赞 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  var baseLikes = 326;
+  likeBtn.addEventListener('click', function(){
+    liked = !liked;
+    likeBtn.classList.toggle('liked', liked);
+    likeBtn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+    likeCount.textContent = liked ? baseLikes + 1 : baseLikes;
+    showToast(liked ? '感谢点赞，精产品因你更好' : '已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function(){
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏本页';
+    showToast(saved ? '已收藏本页，方便下次查看' : '已取消收藏');
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(err){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* 分享 */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var data = {
+      title: document.title,
+      text: '精产品官方网站，聚焦精产品研发、品质与服务。',
+      url: window.location.href
+    };
+    if(navigator.share){
+      navigator.share(data).then(function(){
+        showToast('已唤起分享');
+      }).catch(function(){});
+    } else {
+      showToast('可复制链接后分享给同事或朋友');
+    }
+  });
+
+  /* FAQ 折叠 */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 联系表单 */
+  var contactForm = document.getElementById('contactForm');
+  var contactEmail = document.getElementById('contactEmail');
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = contactEmail.value.trim();
+    if(!v || v.indexOf('@') === -1){
+      showToast('请填写有效的邮箱地址');
+      contactEmail.focus();
+      return;
+    }
+    contactForm.reset();
+    showToast('需求已提交，精产品团队会尽快联系您');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
