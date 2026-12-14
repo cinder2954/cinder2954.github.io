@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大象体育直播app_赛事高清直播平台_体育赛事观看助手</title>
+<meta name="description" content="大象体育直播app是一款专注体育赛事直播的应用，提供足球、篮球、网球等高清直播与实时数据，覆盖国内外热门联赛，打造流畅稳定的观赛体验。">
+<meta name="keywords" content="大象体育直播app,体育直播,赛事直播,足球直播,篮球直播,高清直播">
+<meta name="author" content="大象体育直播app">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.daxiangsports.app/">
+<meta property="og:title" content="大象体育直播app_赛事高清直播平台">
+<meta property="og:description" content="大象体育直播app，专注体育赛事高清直播与实时数据，覆盖足球、篮球、网球等热门项目。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --brand:#0f6f5c;
+    --brand-dark:#0a4f42;
+    --brand-light:#d8efe8;
+    --accent:#f2a03d;
+    --accent-dark:#d9821f;
+    --ink:#1d2b28;
+    --ink-soft:#4a5c57;
+    --line:#dbe6e2;
+    --bg:#f4f8f6;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 8px 28px rgba(15,111,92,.10);
+    --shadow-hover:0 14px 38px rgba(15,111,92,.20);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  ul{list-style:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  h1,h2,h3{line-height:1.3;color:var(--ink)}
+  h2{font-size:clamp(1.4rem,2.6vw,2rem);margin-bottom:.6em}
+  h3{font-size:clamp(1.1rem,1.8vw,1.3rem);margin-bottom:.5em}
+  p{color:var(--ink-soft);margin-bottom:1em}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:.14em;
+    color:var(--brand);background:var(--brand-light);
+    padding:.28em .9em;border-radius:999px;margin-bottom:.9em;font-weight:600;
+  }
+  .btn{
+    display:inline-block;padding:.72em 1.6em;border-radius:999px;
+    font-weight:600;border:2px solid transparent;cursor:pointer;
+    transition:background .25s,color .25s,transform .2s,box-shadow .25s;
+    font-size:.95rem;
+  }
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none;color:#fff}
+  .btn-ghost{background:transparent;color:var(--brand);border-color:var(--brand)}
+  .btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+  .btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+  .logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;color:var(--brand-dark)}
+  .logo:hover{text-decoration:none}
+  .logo-mark{
+    width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:1.15rem;font-weight:800;
+  }
+  .nav-links{display:flex;gap:1.4rem;align-items:center}
+  .nav-links a{color:var(--ink-soft);font-weight:500;font-size:.95rem;padding:.25em 0;position:relative}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;
+    background:var(--brand);transition:width .25s;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--brand);text-decoration:none}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
+  .nav-cta{display:flex;gap:.6rem;align-items:center}
+  .nav-cta .btn{padding:.5em 1.2em;font-size:.88rem}
+  .menu-toggle{
+    display:none;background:var(--brand-light);border:none;color:var(--brand-dark);
+    font-size:1.35rem;width:44px;height:44px;border-radius:12px;cursor:pointer;
+  }
+  .mobile-panel{display:none;border-top:1px solid var(--line);padding:.8rem 0 1.2rem}
+  .mobile-panel.open{display:block}
+  .mobile-panel a{display:block;padding:.65em .4em;color:var(--ink-soft);border-bottom:1px dashed var(--line);font-weight:500}
+  .mobile-panel a:hover{color:var(--brand);text-decoration:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(160deg,#0a4f42 0%,#0f6f5c 55%,#15857a 100%);
+    color:#fff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,8vw,6rem);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;
+    border-radius:50%;background:radial-gradient(circle,rgba(242,160,61,.35),transparent 68%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;position:relative;z-index:2}
+  .hero h1{color:#fff;font-size:clamp(1.9rem,4.2vw,3rem);letter-spacing:.01em}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:rgba(255,255,255,.86);font-size:1.02rem;max-width:36em}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.4rem}
+  .hero .btn-primary{background:var(--accent);color:#25312e}
+  .hero .btn-primary:hover{background:#ffb457;color:#25312e}
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7)}
+  .hero .btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.2rem}
+  .hero-stats strong{display:block;font-size:1.6rem;color:#fff;line-height:1.2}
+  .hero-stats span{font-size:.85rem;color:rgba(255,255,255,.75)}
+  .hero-card{
+    background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.24);
+    border-radius:var(--radius);padding:1.2rem;backdrop-filter:blur(6px);
+  }
+  .hero-card img{border-radius:12px;margin-bottom:1rem;aspect-ratio:16/10;object-fit:cover;width:100%}
+  .hero-card h3{color:#fff;font-size:1.05rem}
+  .hero-card p{color:rgba(255,255,255,.8);font-size:.9rem;margin:0}
+
+  /* ---------- Section shell ---------- */
+  section.block{padding:clamp(2.8rem,6vw,4.6rem) 0}
+  section.block.alt{background:#fff}
+  .section-head{max-width:46em;margin-bottom:2.2rem}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:2.4rem;align-items:center}
+
+  /* ---------- Feature cards ---------- */
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.7rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:var(--brand-light)}
+  .card .ico{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+    background:var(--brand-light);color:var(--brand-dark);font-size:1.4rem;margin-bottom:1rem;font-weight:800;
+  }
+  .card p{margin-bottom:0;font-size:.95rem}
+
+  /* ---------- Filter / list ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.8rem}
+  .chip{
+    background:#fff;border:1.5px solid var(--line);color:var(--ink-soft);
+    padding:.45em 1.1em;border-radius:999px;cursor:pointer;font-size:.9rem;
+    transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand)}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .match-list{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+  .match{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem 1.4rem;transition:transform .22s,box-shadow .22s;
+  }
+  .match:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .match.hide{display:none}
+  .match-top{display:flex;justify-content:space-between;align-items:center;gap:.8rem;margin-bottom:.7rem;font-size:.82rem}
+  .league{background:var(--brand-light);color:var(--brand-dark);padding:.18em .8em;border-radius:999px;font-weight:600;white-space:nowrap}
+  .time{color:var(--ink-soft)}
+  .match h3{font-size:1.02rem;margin-bottom:.35rem}
+  .match p{font-size:.88rem;margin-bottom:.9rem;color:var(--ink-soft)}
+  .match-foot{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+  .like-btn{
+    display:inline-flex;align-items:center;gap:.4em;background:#fff;border:1.5px solid var(--line);
+    color:var(--ink-soft);padding:.32em .9em;border-radius:999px;cursor:pointer;font-size:.85rem;
+    font-family:inherit;transition:all .2s;
+  }
+  .like-btn:hover{border-color:var(--accent);color:var(--accent-dark)}
+  .like-btn.liked{background:var(--accent);border-color:var(--accent);color:#2a2318;font-weight:600}
+  .mini-btn{
+    background:transparent;border:none;color:var(--brand);font-weight:600;font-size:.86rem;
+    cursor:pointer;font-family:inherit;padding:.3em .2em;
+  }
+  .mini-btn:hover{text-decoration:underline}
+  .no-result{
+    grid-column:1/-1;text-align:center;padding:2.5rem 1rem;color:var(--ink-soft);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);font-size:.95rem;
+  }
+
+  /* ---------- Data / table ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.4rem;text-align:center;transition:transform .22s,box-shadow .22s;
+  }
+  .stat:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .stat strong{display:block;font-size:1.7rem;color:var(--brand-dark);line-height:1.2}
+  .stat span{font-size:.85rem;color:var(--ink-soft)}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3rem;counter-reset:step}
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.6rem 1.4rem;position:relative;transition:transform .22s,box-shadow .22s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .step::before{
+    counter-increment:step;content:counter(step);
+    width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;
+    display:grid;place-items:center;font-weight:700;margin-bottom:.9rem;
+  }
+  .step h3{font-size:1rem}
+  .step p{font-size:.88rem;margin-bottom:0}
+
+  /* ---------- Testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .quote{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);
+    border-radius:var(--radius);padding:1.5rem;
+  }
+  .quote p{font-size:.93rem;margin-bottom:1rem}
+  .who{display:flex;align-items:center;gap:.7rem}
+  .who .avatar{
+    width:38px;height:38px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);
+    display:grid;place-items:center;font-weight:700;font-size:.9rem;flex:0 0 auto;
+  }
+  .who b{display:block;font-size:.9rem;color:var(--ink)}
+  .who small{color:var(--ink-soft);font-size:.78rem}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:56em;margin:0 auto}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.9rem;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;font-family:inherit;
+    padding:1.05rem 1.3rem;font-size:.98rem;font-weight:600;color:var(--ink);
+    display:flex;justify-content:space-between;gap:1rem;cursor:pointer;align-items:center;
+  }
+  .faq-q:hover{color:var(--brand)}
+  .faq-q .sign{flex:0 0 auto;color:var(--brand);font-size:1.2rem;transition:transform .25s}
+  .faq-item.open .sign{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.3rem}
+  .faq-item.open .faq-a{max-height:20em}
+  .faq-a p{padding-bottom:1.1rem;font-size:.92rem;margin:0}
+
+  /* ---------- CTA ---------- */
+  .cta-band{
+    background:linear-gradient(120deg,#0a4f42,#15857a);
+    color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.4rem);
+    display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+  }
+  .cta-band h2{color:#fff}
+  .cta-band p{color:rgba(255,255,255,.85);margin-bottom:0}
+  .cta-band .btn-primary{background:var(--accent);color:#25312e}
+  .cta-band .btn-primary:hover{background:#ffb457;color:#25312e}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:#0a2c25;color:rgba(255,255,255,.72);padding:3rem 0 2rem;font-size:.9rem}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:2rem}
+  footer.site h4{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+  footer.site a{color:rgba(255,255,255,.72)}
+  footer.site a:hover{color:#fff}
+  footer.site li{margin-bottom:.5rem}
+  .foot-logo{display:flex;align-items:center;gap:.55rem;color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:.8rem}
+  .foot-logo .logo-mark{width:36px;height:36px;font-size:1rem;border-radius:10px}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:2.2rem;padding-top:1.3rem;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;font-size:.82rem;
+  }
+
+  /* ---------- Toast & top ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:#0a2c25;color:#fff;padding:.7em 1.4em;border-radius:999px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:120;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toTop{
+    position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;
+    box-shadow:var(--shadow-hover);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s;z-index:100;
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+    .hero-card{max-width:520px}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .quotes{grid-template-columns:1fr 1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .nav-links,.nav-cta{display:none}
+    .menu-toggle{display:block}
+    .grid-3,.grid-2,.match-list,.quotes,.stat-grid,.steps,.foot-grid{grid-template-columns:1fr}
+    .cta-band{grid-template-columns:1fr}
+    .hero-stats{gap:1.4rem}
+    .hero-stats strong{font-size:1.35rem}
+    .grid-2 img{order:-1}
+  }
+  @media (max-width:420px){
+    body{font-size:15px}
+    .hero-actions .btn{width:100%;text-align:center}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">
+      <span class="logo-mark">象</span>
+      大象体育直播app
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">核心功能</a>
+      <a href="#schedule">热门赛事</a>
+      <a href="#data">数据实力</a>
+      <a href="#howto">使用流程</a>
+      <a href="#voices">用户口碑</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#howto">了解使用</a>
+      <a class="btn btn-primary" href="#download">立即体验</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobilePanel">☰</button>
+  </div>
+  <div class="mobile-panel wrap" id="mobilePanel">
+    <a href="#features">核心功能</a>
+    <a href="#schedule">热门赛事</a>
+    <a href="#data">数据实力</a>
+    <a href="#howto">使用流程</a>
+    <a href="#voices">用户口碑</a>
+    <a href="#faq">常见问题</a>
+    <a href="#download">立即体验</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#fff">体育赛事直播 · 高清 · 实时</span>
+        <h1>大象体育直播app，让每一场<span>热爱</span>都不缺席</h1>
+        <p>大象体育直播app聚焦足球、篮球、网球等热门体育项目，提供高清流畅的赛事直播与实时比分数据。无论是深夜的欧洲联赛，还是周末的本土对决，打开应用即可快速进入观赛状态，随时随地感受竞技现场的心跳。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#download">下载体验</a>
+          <a class="btn btn-ghost" href="#schedule">查看今日赛事</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>200+</strong><span>覆盖赛事类型</span></div>
+          <div><strong>60帧</strong><span>高清直播画质</span></div>
+          <div><strong>7×24</strong><span>实时比分更新</span></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=720&q=70" alt="大象体育直播app呈现的绿茵足球赛事直播画面">
+        <h3>今晚焦点：城市德比之夜</h3>
+        <p>多路解说同步开启，支持多机位切换与即时回看，精彩瞬间不错过。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">核心功能</span>
+        <h2>大象体育直播app，为观赛体验做足细节</h2>
+        <p>从画质到延迟，从数据到解说，大象体育直播app围绕体育迷的真实需求打磨每一项能力，让观看赛事成为一件顺手又享受的事。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico">播</div>
+          <h3>高清赛事直播</h3>
+          <p>支持多档画质自由切换，弱网环境自动降码保流畅，网络稳定时可享受接近现场的高清画面。足球、篮球等赛事直播画面清晰细腻，关键动作一览无余。</p>
+        </article>
+        <article class="card">
+          <div class="ico">数</div>
+          <h3>实时比分与数据</h3>
+          <p>比分、控球率、射门数、犯规统计实时同步，赛事直播过程中随时查看关键数据面板，帮助你在观赛之余读懂比赛走势。</p>
+        </article>
+        <article class="card">
+          <div class="ico">多</div>
+          <h3>多路解说与多机位</h3>
+          <p>同一场赛事提供多路解说风格，专业分析或轻松闲聊自由挑选；多机位视角切换，让体育直播不再只有单一画面。</p>
+        </article>
+        <article class="card">
+          <div class="ico">访</div>
+          <h3>赛程提醒与收藏</h3>
+          <p>一键收藏关注的球队与赛事，开赛前推送提醒，避免错过重要对决。收藏列表集中管理，赛事直播安排一目了然。</p>
+        </article>
+        <article class="card">
+          <div class="ico">回</div>
+          <h3>精彩回看与集锦</h3>
+          <p>错过的比赛可查看回放与精华集锦，进球、绝杀、关键判罚一网打尽，让体育赛事直播内容的价值延伸到赛后。</p>
+        </article>
+        <article class="card">
+          <div class="ico">互</div>
+          <h3>观赛互动氛围</h3>
+          <p>直播进行中可参与实时话题互动，与同场观众一起讨论战术与球员表现，让大象体育直播app的观赛体验更有现场温度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="block alt" id="schedule">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">热门赛事</span>
+        <h2>大象体育直播app 今日推荐赛事</h2>
+        <p>按项目快速筛选你关心的赛事直播，点击标签切换类别，查看即将开播的热门场次与直播简介。</p>
+      </div>
+      <div class="toolbar" id="filterBar" role="group" aria-label="赛事类型筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="football">足球</button>
+        <button class="chip" data-filter="basketball">篮球</button>
+        <button class="chip" data-filter="tennis">网球</button>
+        <button class="chip" data-filter="esports">综合</button>
+      </div>
+      <div class="match-list" id="matchList">
+        <article class="match" data-cat="football">
+          <div class="match-top"><span class="league">足球 · 城市联赛</span><span class="time">12月3日 20:00</span></div>
+          <h3>东岸联队 vs 北岭竞技</h3>
+          <p>积分榜前四直接对话，两队本赛季攻防数据接近，中场控制权将成为比赛胜负手。大象体育直播app提供多路解说。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="128">♡ 想看 <b>128</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <article class="match" data-cat="basketball">
+          <div class="match-top"><span class="league">篮球 · 职业联赛</span><span class="time">12月3日 21:30</span></div>
+          <h3>海湾猛虎 vs 山城飞鹰</h3>
+          <p>两队近期均保持高命中率，外线对攻值得期待。赛事直播中将同步更新球员得分与篮板数据，方便跟进表现。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="96">♡ 想看 <b>96</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <article class="match" data-cat="tennis">
+          <div class="match-top"><span class="league">网球 · 巡回赛</span><span class="time">12月4日 15:00</span></div>
+          <h3>公开赛半决赛焦点战</h3>
+          <p>底线相持与网前截击的经典博弈，发球局稳定性或成关键。通过大象体育直播app可查看实时技术统计。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="74">♡ 想看 <b>74</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <article class="match" data-cat="football">
+          <div class="match-top"><span class="league">足球 · 国际邀请赛</span><span class="time">12月4日 23:45</span></div>
+          <h3>港口城 vs 西岭联</h3>
+          <p>跨区域邀请赛的强强碰撞，双方阵容深度充足。直播页提供阵型图与跑动热区，帮助观众读懂战术布置。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="145">♡ 想看 <b>145</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <article class="match" data-cat="basketball">
+          <div class="match-top"><span class="league">篮球 · 青年杯</span><span class="time">12月5日 19:00</span></div>
+          <h3>新锐青训联队 vs 城市学院队</h3>
+          <p>青年梯队的正面对话，速度与体能的较量看点十足。大象体育直播app为赛事直播提供专业数据面板。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="58">♡ 想看 <b>58</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <article class="match" data-cat="esports">
+          <div class="match-top"><span class="league">综合 · 运动专题</span><span class="time">12月5日 21:00</span></div>
+          <h3>年度体育人物访谈专场</h3>
+          <p>回顾本年度赛场高光时刻，邀请运动员与教练分享训练故事。专题内容与体育赛事直播形成互补，值得一看。</p>
+          <div class="match-foot">
+            <button class="like-btn" data-likes="63">♡ 想看 <b>63</b></button>
+            <button class="mini-btn copy-link">复制链接</button>
+          </div>
+        </article>
+        <p class="no-result" id="noResult" hidden>暂无符合该分类的赛事，试试切换其他标签。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Data -->
+  <section class="block" id="data">
+    <div class="wrap">
+      <div class="grid-2">
+        <div>
+          <span class="eyebrow">数据实力</span>
+          <h2>稳定流畅，是大象体育直播app的底色</h2>
+          <p>在大象体育直播app，稳定不是一句口号。我们围绕赛事直播的高并发场景持续优化传输链路，通过多节点调度与自适应码率，让不同网络条件下的观众都能顺畅观看体育赛事直播。</p>
+          <p>针对足球与篮球这类节奏紧凑的项目，应用在直播中同步刷新比分与关键数据，减少来回切换页面的麻烦。观赛、看数据、查赛程，在一处完成，这也是许多用户长期使用大象体育直播app的原因。</p>
+          <p>此外，赛事直播的解说与字幕信息同样经过细致编排，帮助不同熟悉程度的观众快速理解场上局势，让第一次观看的人也能跟上节奏。</p>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><strong>99.6%</strong><span>直播连接成功率</span></div>
+          <div class="stat"><strong>1.8s</strong><span>平均起播时间</span></div>
+          <div class="stat"><strong>12路</strong><span>多机位视角支持</span></div>
+          <div class="stat"><strong>500万</strong><span>累计观赛人次</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How To -->
+  <section class="block alt" id="howto">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">使用流程</span>
+        <h2>几步入场，开启你的体育直播之夜</h2>
+        <p>大象体育直播app以清晰的信息层级组织赛事与数据，跟着下面四步快速上手。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>获取应用</h3>
+          <p>通过官方渠道获取大象体育直播app，完成基础设置后即可进入赛事首页，浏览当日热门赛事直播。</p>
+        </div>
+        <div class="step">
+          <h3>选择赛事</h3>
+          <p>按足球、篮球、网球等分类筛选，或直接查看推荐赛程，点击感兴趣的体育赛事直播进入详情页。</p>
+        </div>
+        <div class="step">
+          <h3>收藏关注</h3>
+          <p>收藏喜欢的球队与赛事，开启开赛提醒，重要对决不再错过。</p>
+        </div>
+        <div class="step">
+          <h3>观赛互动</h3>
+          <p>选择画质与解说，边看赛事直播边查看实时数据，与同场观众交流观赛感受。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Voices -->
+  <section class="block" id="voices">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">用户口碑</span>
+        <h2>他们这样评价大象体育直播app</h2>
+        <p>来自不同城市的体育爱好者，分享了他们使用大象体育直播app观看赛事直播的真实感受。</p>
+      </div>
+      <div class="quotes">
+        <article class="quote">
+          <p>“周末基本都在看球，这款应用的赛事直播画质很稳，切换机位的反应也快，解说选择也多。看了大半年，已经成了固定入口。”</p>
+          <div class="who"><span class="avatar">林</span><div><b>林先生</b><small>足球爱好者 · 广州</small></div></div>
+        </article>
+        <article class="quote">
+          <p>“篮球比赛节奏快，我最看重数据同步。大象体育直播app的实时数据面板跟直播画面在同一页，不用来回切换，体验很顺。”</p>
+          <div class="who"><span class="avatar">周</span><div><b>周女士</b><small>篮球观众 · 成都</small></div></div>
+        </article>
+        <article class="quote">
+          <p>“晚上加班经常错过开赛，收藏提醒帮了大忙。赛事回看和集锦也很全，第二天补看重点回合刚刚好。”</p>
+          <div class="who"><span class="avatar">陈</span><div><b>陈同学</b><small>网球爱好者 · 杭州</small></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block alt" id="faq">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于大象体育直播app的常见疑问</h2>
+      </div>
+      <div class="faq" id="faqBox">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">大象体育直播app支持哪些体育项目？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>目前覆盖足球、篮球、网球等主流项目，并提供综合体育专题内容。赛事直播分类清晰，可通过首页标签快速筛选自己关心的项目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">观看赛事直播对网络有什么要求？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>应用会根据网络状况自动调整码率，一般稳定网络即可获得流畅画面。若网络波动，建议切换至较低画质以保持体育赛事直播的连贯性。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何接收开赛提醒？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>在赛事详情页点击收藏并开启提醒，即可在开赛前收到通知。收藏的球队与赛事会集中显示，方便统一管理观赛计划。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">错过的比赛可以回看吗？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>支持赛事回看与精华集锦，方便错过直播的用户补看关键回合。回看内容同样可在赛事详情页找到入口。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">直播数据多久更新一次？<span class="sign">＋</span></button>
+          <div class="faq-a"><p>比分与关键数据在赛事直播过程中实时刷新，具体间隔与赛事数据源有关，通常能保证与画面节奏基本同步。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA / Download -->
+  <section class="block" id="download">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2>现在打开大象体育直播app，下一场精彩等你入场</h2>
+          <p>精选赛事直播、实时比分数据、多路解说与回看集锦，一个应用全部拥有。体育迷的观赛清单，从这一刻开始更新。</p>
+        </div>
+        <div style="text-align:center">
+          <button class="btn btn-primary" id="shareBtn" style="font-size:1rem">分享给球友</button>
+          <p style="margin-top:.8rem;font-size:.8rem;color:rgba(255,255,255,.7)">复制分享链接或一键发送</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><span class="logo-mark">象</span>大象体育直播app</div>
+        <p>专注体育赛事直播与实时数据服务，为足球、篮球、网球等项目爱好者提供高清流畅的观赛体验，让热爱随时在线。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#schedule">热门赛事</a></li>
+          <li><a href="#data">数据实力</a></li>
+          <li><a href="#howto">使用流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>赛事分类</h4>
+        <ul>
+          <li><a href="#schedule">足球赛事直播</a></li>
+          <li><a href="#schedule">篮球赛事直播</a></li>
+          <li><a href="#schedule">网球赛事直播</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>关于我们</h4>
+        <p style="font-size:.86rem">大象体育直播app致力于为体育爱好者提供清晰、稳定的赛事直播入口，持续优化观赛与数据体验。</p>
+        <p style="font-size:.8rem;margin:0;color:rgba(255,255,255,.5)">内容更新于 2026年12月3日</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 大象体育直播app · 体育赛事直播与数据服务</span>
+      <span>观赛提醒 · 理性观看 · 尊重赛事版权</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "大象体育直播app",
+  "url": "https://www.daxiangsports.app/",
+  "description": "大象体育直播app是一款专注体育赛事直播的应用，提供足球、篮球、网球等高清直播与实时数据。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "大象体育直播app",
+    "url": "https://www.daxiangsports.app/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  /* ---------- 移动端导航折叠 ---------- */
+  var toggle = document.getElementById('menuToggle');
+  var panel = document.getElementById('mobilePanel');
+  toggle.addEventListener('click', function(){
+    var open = panel.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      panel.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.textContent = '☰';
+    });
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* ---------- 标签筛选 ---------- */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var matches = document.querySelectorAll('#matchList .match');
+  var noResult = document.getElementById('noResult');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var cat = chip.getAttribute('data-filter');
+      var shown = 0;
+      matches.forEach(function(m){
+        var ok = (cat === 'all') || (m.getAttribute('data-cat') === cat);
+        m.classList.toggle('hide', !ok);
+        if(ok) shown++;
+      });
+      noResult.hidden = shown > 0;
+    });
+  });
+
+  /* ---------- 点赞 ---------- */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-likes'), 10);
+      var liked = btn.classList.toggle('liked');
+      var num = btn.querySelector('b');
+      var now = liked ? base + 1 : base;
+      num.textContent = now;
+      btn.innerHTML = (liked ? '♥ 已想看 ' : '♡ 想看 ') + '<b>' + now + '</b>';
+      showToast(liked ? '已加入想看，开赛前提醒你' : '已取消想看');
+    });
+  });
+
+  /* ---------- 复制链接 ---------- */
+  function doCopy(){
+    var link = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){
+        showToast('链接已复制，快分享给球友');
+      }).catch(function(){
+        showToast('已生成分享链接：' + link);
+      });
+    }else{
+      showToast('已生成分享链接：' + link);
+    }
+  }
+  document.querySelectorAll('.copy-link').forEach(function(b){
+    b.addEventListener('click', doCopy);
+  });
+
+  /* ---------- 分享按钮 ---------- */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var link = window.location.href;
+    if(navigator.share){
+      navigator.share({title:'大象体育直播app', text:'一起来看体育赛事直播', url:link})
+        .catch(function(){ doCopy(); });
+    }else{
+      doCopy();
+    }
+  });
+
+  /* ---------- FAQ 手风琴 ---------- */
+  var faqItems = document.querySelectorAll('#faqBox .faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 400){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
